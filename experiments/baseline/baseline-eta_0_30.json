@@ -1,0 +1,1633 @@
+{
+ "input": "eta_0_30_analysis_pcm.wav",
+ "seconds": 29.993015873015874,
+ "metrics": {
+  "bpm": 135,
+  "beatStrength": 0.6127846260150238,
+  "flatness": 0.08047883849018858,
+  "voicedFrac": 0.39453125,
+  "stability": 0.7831325301204819,
+  "bars": 16
+ },
+ "code": "// Riffweave 자동 분석 초안 (dsp-lite)\n// 원곡 재현이 아닌 요약 스케치입니다\n// ── 템포 ──\n// 추정 135BPM · 16마디\nsetcps(0.5625)\n// ── 드럼 ──  (킥 / 스네어 / 하이햇)\n$: s(\"~ ~ ~ ~ ~ bd ~ ~ ~ ~ ~ ~ ~ ~ ~ ~\").gain(0.9)\n$: s(\"sd sd sd ~ sd ~ ~ ~ sd ~ ~ sd sd ~ sd ~\").gain(0.7)\n$: s(\"hh hh hh ~ hh ~ hh ~ hh ~ hh hh hh ~ hh ~\").gain(0.4)\n// ── 베이스 ──\n$: note(\"<~ ~ ~ [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ d#3 ~ ~] [~ f3 ~ ~ ~ ~ d#3 ~ ~ f3 _ ~ e3 d#3 _ ~] [~ ~ ~ ~ ~ ~ d#3 ~ ~ ~ ~ ~ ~ f1 _ ~] [~ ~ ~ ~ ~ ~ d#3 _ ~ ~ ~ ~ d#3 _ _ _] [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ d#3 f1 ~] [~ ~ ~ c3 f2 ~ ~ ~ ~ d#3 f3 ~ d#3 _ f3 ~] [~ ~ ~ c4 c3 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~] [~ g#2 ~ ~ ~ ~ a#2 _ ~ ~ ~ ~ ~ ~ ~ ~] [~ ~ ~ ~ ~ ~ ~ ~ ~ d#2 _ _ _ _ _ _] [~ d#2 _ _ _ _ _ _ _ _ _ _ _ _ _ _] [d#2 _ _ _ _ _ _ _ f2 _ _ _ _ _ f1 f2] [f2 _ _ _ f1 _ _ f2 _ _ _ _ e2 f2 f1 f2] [f2 _ _ _ _ _ _ _ _ _ _ _ e2 f1 f2 _]>\").s(\"sawtooth\").lpf(500).gain(0.6)\n// ── 리드 ──\n$: note(\"<[f4 _ _ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ f4 _] [f4 _ _ ~ ~ ~ f4 _ ~ ~ ~ ~ ~ ~ f4 _] [f4 _ _ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ f4 _] [f4 _ _ ~ ~ ~ ~ ~ ~ f4 _ _ ~ d#4 _ ~] [f4 _ ~ ~ ~ d#4 d#3 _ f4 _ _ ~ ~ d#4 _ ~] [~ ~ ~ ~ ~ d#4 _ ~ ~ ~ ~ ~ ~ d#4 _ ~] [~ ~ ~ ~ ~ d#4 _ _ ~ ~ ~ ~ d#4 _ _ _] [~ ~ ~ ~ ~ d#4 _ _ _ _ _ f4 ~ f4 _ ~] [~ ~ ~ c4 _ _ ~ ~ d#4 _ f4 ~ d#4 _ f4 ~] [~ ~ ~ c4 _ _ ~ ~ ~ f4 _ ~ ~ ~ ~ ~] [~ ~ ~ ~ f4 _ _ _ _ _ a#3 _ _ _ _ _] [a#3 _ ~ ~ ~ ~ ~ ~ f4 _ _ ~ d#3 _ _ _] [f4 _ _ ~ ~ d#3 _ d#4 ~ f4 _ ~ d#4 _ ~ ~] [~ ~ ~ ~ ~ ~ ~ ~ ~ f3 _ ~ ~ d#4 _ ~] [f3 _ _ d#4 _ _ _ f3 _ _ _ ~ ~ d#4 ~ ~] [~ ~ ~ ~ ~ d#4 _ _ _ _ f3 _ d#4 _ _ ~]>\").s(\"triangle\").gain(0.5)",
+ "lead": {
+  "notes": [
+   65,
+   65,
+   65,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   65,
+   65,
+   65,
+   65,
+   65,
+   null,
+   null,
+   null,
+   65,
+   65,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   65,
+   65,
+   65,
+   65,
+   65,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   65,
+   65,
+   65,
+   65,
+   65,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   65,
+   65,
+   65,
+   null,
+   63,
+   63,
+   null,
+   65,
+   65,
+   null,
+   null,
+   null,
+   63,
+   51,
+   51,
+   65,
+   65,
+   65,
+   null,
+   null,
+   63,
+   63,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   63,
+   63,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   63,
+   63,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   63,
+   63,
+   63,
+   null,
+   null,
+   null,
+   null,
+   63,
+   63,
+   63,
+   63,
+   null,
+   null,
+   null,
+   null,
+   null,
+   63,
+   63,
+   63,
+   63,
+   63,
+   63,
+   65,
+   null,
+   65,
+   65,
+   null,
+   null,
+   null,
+   null,
+   60,
+   60,
+   60,
+   null,
+   null,
+   63,
+   63,
+   65,
+   null,
+   63,
+   63,
+   65,
+   null,
+   null,
+   null,
+   null,
+   60,
+   60,
+   60,
+   null,
+   null,
+   null,
+   65,
+   65,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   65,
+   65,
+   65,
+   65,
+   65,
+   65,
+   58,
+   58,
+   58,
+   58,
+   58,
+   58,
+   58,
+   58,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   65,
+   65,
+   65,
+   null,
+   51,
+   51,
+   51,
+   51,
+   65,
+   65,
+   65,
+   null,
+   null,
+   51,
+   51,
+   63,
+   null,
+   65,
+   65,
+   null,
+   63,
+   63,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   53,
+   53,
+   null,
+   null,
+   63,
+   63,
+   null,
+   53,
+   53,
+   53,
+   63,
+   63,
+   63,
+   63,
+   53,
+   53,
+   53,
+   53,
+   null,
+   null,
+   63,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   63,
+   63,
+   63,
+   63,
+   63,
+   53,
+   53,
+   63,
+   63,
+   63,
+   null
+  ],
+  "voicedRate": 0.4921875,
+  "midiHist": {
+   "51": 8,
+   "53": 11,
+   "58": 8,
+   "60": 6,
+   "63": 44,
+   "65": 49
+  },
+  "octaveHist": {
+   "3": 27,
+   "4": 99
+  },
+  "diag": [
+   {
+    "midi": 65,
+    "conf": 4.29
+   },
+   {
+    "midi": 65,
+    "conf": 4.03
+   },
+   {
+    "midi": 65,
+    "conf": 4.74
+   },
+   {
+    "gated": true
+   },
+   {
+    "midi": 75,
+    "conf": 1.88
+   },
+   {
+    "gated": true
+   },
+   {
+    "midi": 84,
+    "conf": 2.36
+   },
+   {
+    "gated": true
+   },
+   {
+    "midi": 65,
+    "conf": 4.71
+   },
+   {
+    "gated": true
+   },
+   {
+    "midi": 84,
+    "conf": 2.39
+   },
+   {
+    "midi": 65,
+    "conf": 4.4
+   },
+   {
+    "midi": 67,
+    "conf": 1.55
+   },
+   {
+    "gated": true
+   },
+   {
+    "midi": 65,
+    "conf": 4.85
+   },
+   {
+    "midi": 65,
+    "conf": 4.32
+   },
+   {
+    "midi": 65,
+    "conf": 3.41
+   },
+   {
+    "midi": 65,
+    "conf": 4.17
+   },
+   {
+    "midi": 65,
+    "conf": 4.91
+   },
+   {
+    "gated": true
+   },
+   {
+    "midi": 65,
+    "conf": 3.79
+   },
+   {
+    "gated": true
+   },
+   {
+    "midi": 65,
+    "conf": 4.92
+   },
+   {
+    "midi": 65,
+    "conf": 4.59
+   },
+   {
+    "midi": 65,
+    "conf": 3.86
+   },
+   {
+    "gated": true
+   },
+   {
+    "midi": 84,
+    "conf": 2.2
+   },
+   {
+    "midi": 65,
+    "conf": 4.92
+   },
+   {
+    "midi": 65,
+    "conf": 2.18
+   },
+   {
+    "gated": true
+   },
+   {
+    "midi": 65,
+    "conf": 4.89
+   },
+   {
+    "midi": 65,
+    "conf": 4.48
+   },
+   {
+    "midi": 65,
+    "conf": 4.24
+   },
+   {
+    "midi": 65,
+    "conf": 4.05
+   },
+   {
+    "midi": 65,
+    "conf": 4.76
+   },
+   {
+    "gated": true
+   },
+   {
+    "midi": 75,
+    "conf": 1.99
+   },
+   {
+    "gated": true
+   },
+   {
+    "midi": 61,
+    "conf": 1.67
+   },
+   {
+    "gated": true
+   },
+   {
+    "midi": 65,
+    "conf": 4.74
+   },
+   {
+    "gated": true
+   },
+   {
+    "midi": 84,
+    "conf": 2.29
+   },
+   {
+    "midi": 65,
+    "conf": 4.37
+   },
+   {
+    "midi": 83,
+    "conf": 1.55
+   },
+   {
+    "gated": true
+   },
+   {
+    "midi": 65,
+    "conf": 4.88
+   },
+   {
+    "midi": 65,
+    "conf": 4.32
+   },
+   {
+    "midi": 65,
+    "conf": 3.4
+   },
+   {
+    "midi": 65,
+    "conf": 4.19
+   },
+   {
+    "midi": 65,
+    "conf": 4.87
+   },
+   {
+    "gated": true
+   },
+   {
+    "midi": 65,
+    "conf": 3.36
+   },
+   {
+    "gated": true
+   },
+   {
+    "midi": 65,
+    "conf": 3.98
+   },
+   {
+    "midi": 65,
+    "conf": 3.09
+   },
+   {
+    "midi": 58,
+    "conf": 2.28
+   },
+   {
+    "midi": 65,
+    "conf": 6.19
+   },
+   {
+    "midi": 65,
+    "conf": 7.12
+   },
+   {
+    "midi": 65,
+    "conf": 4.51
+   },
+   {
+    "midi": 51,
+    "conf": 3.99
+   },
+   {
+    "midi": 63,
+    "conf": 9.15
+   },
+   {
+    "midi": 63,
+    "conf": 5.42
+   },
+   {
+    "midi": 51,
+    "conf": 2.99
+   },
+   {
+    "midi": 65,
+    "conf": 5.28
+   },
+   {
+    "midi": 65,
+    "conf": 8.33
+   },
+   {
+    "midi": 65,
+    "conf": 3.83
+   },
+   {
+    "midi": 51,
+    "conf": 2.21
+   },
+   {
+    "midi": 63,
+    "conf": 3.66
+   },
+   {
+    "midi": 63,
+    "conf": 6.19
+   },
+   {
+    "midi": 51,
+    "conf": 5.91
+   },
+   {
+    "midi": 51,
+    "conf": 4.27
+   },
+   {
+    "midi": 65,
+    "conf": 4.68
+   },
+   {
+    "midi": 65,
+    "conf": 11.69
+   },
+   {
+    "midi": 65,
+    "conf": 7.21
+   },
+   {
+    "midi": 65,
+    "conf": 3.6
+   },
+   {
+    "midi": 64,
+    "conf": 3.56
+   },
+   {
+    "midi": 63,
+    "conf": 9.09
+   },
+   {
+    "midi": 63,
+    "conf": 5.95
+   },
+   {
+    "midi": 51,
+    "conf": 2.56
+   },
+   {
+    "midi": 54,
+    "conf": 2.17
+   },
+   {
+    "midi": 68,
+    "conf": 3.26
+   },
+   {
+    "midi": 68,
+    "conf": 5.1
+   },
+   {
+    "midi": 72,
+    "conf": 1.62
+   },
+   {
+    "midi": 66,
+    "conf": 2.25
+   },
+   {
+    "midi": 63,
+    "conf": 6.34
+   },
+   {
+    "midi": 63,
+    "conf": 6.95
+   },
+   {
+    "midi": 51,
+    "conf": 2.46
+   },
+   {
+    "midi": 63,
+    "conf": 3.34
+   },
+   {
+    "midi": 53,
+    "conf": 3.79
+   },
+   {
+    "midi": 65,
+    "conf": 6.25
+   },
+   {
+    "midi": 53,
+    "conf": 3.6
+   },
+   {
+    "midi": 63,
+    "conf": 3.1
+   },
+   {
+    "midi": 63,
+    "conf": 8.46
+   },
+   {
+    "midi": 63,
+    "conf": 5.35
+   },
+   {
+    "midi": 53,
+    "conf": 2.66
+   },
+   {
+    "midi": 53,
+    "conf": 2.95
+   },
+   {
+    "midi": 65,
+    "conf": 6.38
+   },
+   {
+    "midi": 84,
+    "conf": 3.61
+   },
+   {
+    "midi": 60,
+    "conf": 2.22
+   },
+   {
+    "midi": 63,
+    "conf": 2.21
+   },
+   {
+    "midi": 63,
+    "conf": 7.94
+   },
+   {
+    "midi": 63,
+    "conf": 11.85
+   },
+   {
+    "midi": 63,
+    "conf": 10.76
+   },
+   {
+    "midi": 53,
+    "conf": 2.99
+   },
+   {
+    "midi": 65,
+    "conf": 8.46
+   },
+   {
+    "midi": 53,
+    "conf": 3.69
+   },
+   {
+    "midi": 65,
+    "conf": 3.43
+   },
+   {
+    "midi": 63,
+    "conf": 6.72
+   },
+   {
+    "midi": 63,
+    "conf": 9.65
+   },
+   {
+    "midi": 63,
+    "conf": 8.25
+   },
+   {
+    "midi": 63,
+    "conf": 5.6
+   },
+   {
+    "midi": 66,
+    "conf": 3.73
+   },
+   {
+    "midi": 68,
+    "conf": 2.77
+   },
+   {
+    "midi": 68,
+    "conf": 3.38
+   },
+   {
+    "midi": 62,
+    "conf": 1.55
+   },
+   {
+    "midi": 65,
+    "conf": 1.48
+   },
+   {
+    "midi": 63,
+    "conf": 4.29
+   },
+   {
+    "midi": 63,
+    "conf": 5.45
+   },
+   {
+    "midi": 63,
+    "conf": 2.71
+   },
+   {
+    "midi": 63,
+    "conf": 4.03
+   },
+   {
+    "midi": 63,
+    "conf": 5.74
+   },
+   {
+    "midi": 53,
+    "conf": 5.53
+   },
+   {
+    "midi": 65,
+    "conf": 5.52
+   },
+   {
+    "midi": 63,
+    "conf": 3.36
+   },
+   {
+    "midi": 63,
+    "conf": 7.25
+   },
+   {
+    "midi": 65,
+    "conf": 7.94
+   },
+   {
+    "midi": 53,
+    "conf": 2.98
+   },
+   {
+    "midi": 63,
+    "conf": 3.21
+   },
+   {
+    "midi": 63,
+    "conf": 4.64
+   },
+   {
+    "midi": 63,
+    "conf": 2.46
+   },
+   {
+    "midi": 60,
+    "conf": 5.62
+   },
+   {
+    "midi": 60,
+    "conf": 7.05
+   },
+   {
+    "midi": 60,
+    "conf": 8
+   },
+   {
+    "midi": 60,
+    "conf": 3.98
+   },
+   {
+    "midi": 56,
+    "conf": 2.21
+   },
+   {
+    "midi": 63,
+    "conf": 5.07
+   },
+   {
+    "midi": 63,
+    "conf": 7.03
+   },
+   {
+    "midi": 65,
+    "conf": 9.87
+   },
+   {
+    "midi": 65,
+    "conf": 3.82
+   },
+   {
+    "midi": 63,
+    "conf": 7.44
+   },
+   {
+    "midi": 63,
+    "conf": 7.58
+   },
+   {
+    "midi": 65,
+    "conf": 5.86
+   },
+   {
+    "midi": 53,
+    "conf": 2.2
+   },
+   {
+    "midi": 63,
+    "conf": 2.81
+   },
+   {
+    "midi": 65,
+    "conf": 2.29
+   },
+   {
+    "midi": 62,
+    "conf": 2.24
+   },
+   {
+    "midi": 60,
+    "conf": 6.72
+   },
+   {
+    "midi": 60,
+    "conf": 6.37
+   },
+   {
+    "midi": 60,
+    "conf": 8.25
+   },
+   {
+    "midi": 65,
+    "conf": 3.69
+   },
+   {
+    "midi": 65,
+    "conf": 2.93
+   },
+   {
+    "midi": 58,
+    "conf": 2.96
+   },
+   {
+    "midi": 58,
+    "conf": 4.9
+   },
+   {
+    "midi": 65,
+    "conf": 6.43
+   },
+   {
+    "midi": 65,
+    "conf": 3.29
+   },
+   {
+    "midi": 63,
+    "conf": 5.99
+   },
+   {
+    "midi": 58,
+    "conf": 3.73
+   },
+   {
+    "midi": 65,
+    "conf": 6.41
+   },
+   {
+    "midi": 58,
+    "conf": 2.97
+   },
+   {
+    "midi": 63,
+    "conf": 3.76
+   },
+   {
+    "midi": 63,
+    "conf": 4.32
+   },
+   {
+    "midi": 63,
+    "conf": 3.51
+   },
+   {
+    "midi": 65,
+    "conf": 2.77
+   },
+   {
+    "midi": 65,
+    "conf": 6.54
+   },
+   {
+    "midi": 65,
+    "conf": 7.59
+   },
+   {
+    "midi": 65,
+    "conf": 8.44
+   },
+   {
+    "midi": 65,
+    "conf": 8.58
+   },
+   {
+    "midi": 65,
+    "conf": 6.43
+   },
+   {
+    "midi": 65,
+    "conf": 6.65
+   },
+   {
+    "midi": 58,
+    "conf": 5.12
+   },
+   {
+    "midi": 58,
+    "conf": 4.58
+   },
+   {
+    "midi": 58,
+    "conf": 5.97
+   },
+   {
+    "midi": 58,
+    "conf": 6.69
+   },
+   {
+    "midi": 58,
+    "conf": 5.33
+   },
+   {
+    "midi": 58,
+    "conf": 5.67
+   },
+   {
+    "midi": 58,
+    "conf": 5.47
+   },
+   {
+    "midi": 58,
+    "conf": 4.62
+   },
+   {
+    "midi": 58,
+    "conf": 3.31
+   },
+   {
+    "midi": 58,
+    "conf": 2.89
+   },
+   {
+    "midi": 58,
+    "conf": 2.75
+   },
+   {
+    "midi": 57,
+    "conf": 2.41
+   },
+   {
+    "midi": 58,
+    "conf": 3.71
+   },
+   {
+    "midi": 56,
+    "conf": 3.94
+   },
+   {
+    "midi": 65,
+    "conf": 5.69
+   },
+   {
+    "midi": 65,
+    "conf": 6.36
+   },
+   {
+    "midi": 65,
+    "conf": 4.26
+   },
+   {
+    "midi": 51,
+    "conf": 3.24
+   },
+   {
+    "midi": 51,
+    "conf": 4.57
+   },
+   {
+    "midi": 51,
+    "conf": 5.98
+   },
+   {
+    "midi": 51,
+    "conf": 4.77
+   },
+   {
+    "midi": 51,
+    "conf": 4.15
+   },
+   {
+    "midi": 65,
+    "conf": 4
+   },
+   {
+    "midi": 65,
+    "conf": 5.64
+   },
+   {
+    "midi": 65,
+    "conf": 4.46
+   },
+   {
+    "midi": 58,
+    "conf": 3.07
+   },
+   {
+    "midi": 51,
+    "conf": 2.36
+   },
+   {
+    "midi": 51,
+    "conf": 4.68
+   },
+   {
+    "midi": 51,
+    "conf": 6.98
+   },
+   {
+    "midi": 63,
+    "conf": 10.41
+   },
+   {
+    "midi": 51,
+    "conf": 2.72
+   },
+   {
+    "midi": 65,
+    "conf": 6.92
+   },
+   {
+    "midi": 65,
+    "conf": 6.72
+   },
+   {
+    "midi": 65,
+    "conf": 3.07
+   },
+   {
+    "midi": 51,
+    "conf": 4.82
+   },
+   {
+    "midi": 63,
+    "conf": 6.98
+   },
+   {
+    "midi": 65,
+    "conf": 3.23
+   },
+   {
+    "midi": 51,
+    "conf": 3.93
+   },
+   {
+    "midi": 51,
+    "conf": 3.47
+   },
+   {
+    "midi": 51,
+    "conf": 2.85
+   },
+   {
+    "midi": 68,
+    "conf": 3
+   },
+   {
+    "midi": 58,
+    "conf": 3.78
+   },
+   {
+    "midi": 58,
+    "conf": 1.72
+   },
+   {
+    "midi": 51,
+    "conf": 4.12
+   },
+   {
+    "midi": 51,
+    "conf": 3.3
+   },
+   {
+    "midi": 51,
+    "conf": 2.43
+   },
+   {
+    "midi": 53,
+    "conf": 3.69
+   },
+   {
+    "midi": 53,
+    "conf": 5.72
+   },
+   {
+    "midi": 53,
+    "conf": 5.38
+   },
+   {
+    "midi": 53,
+    "conf": 3.33
+   },
+   {
+    "midi": 60,
+    "conf": 3.61
+   },
+   {
+    "midi": 60,
+    "conf": 4.2
+   },
+   {
+    "midi": 63,
+    "conf": 4.01
+   },
+   {
+    "midi": 53,
+    "conf": 3.12
+   },
+   {
+    "midi": 53,
+    "conf": 4.14
+   },
+   {
+    "midi": 53,
+    "conf": 4.39
+   },
+   {
+    "midi": 53,
+    "conf": 3.65
+   },
+   {
+    "midi": 53,
+    "conf": 4.13
+   },
+   {
+    "midi": 63,
+    "conf": 4.76
+   },
+   {
+    "midi": 63,
+    "conf": 6.47
+   },
+   {
+    "midi": 63,
+    "conf": 9.87
+   },
+   {
+    "midi": 53,
+    "conf": 4.23
+   },
+   {
+    "midi": 53,
+    "conf": 5.15
+   },
+   {
+    "midi": 53,
+    "conf": 7.24
+   },
+   {
+    "midi": 53,
+    "conf": 5.56
+   },
+   {
+    "midi": 53,
+    "conf": 3.49
+   },
+   {
+    "midi": 63,
+    "conf": 4.79
+   },
+   {
+    "midi": 53,
+    "conf": 3.98
+   },
+   {
+    "midi": 63,
+    "conf": 4.7
+   },
+   {
+    "midi": 53,
+    "conf": 2.58
+   },
+   {
+    "midi": 54,
+    "conf": 2.85
+   },
+   {
+    "midi": 53,
+    "conf": 2.14
+   },
+   {
+    "midi": 68,
+    "conf": 4.29
+   },
+   {
+    "midi": 53,
+    "conf": 3.11
+   },
+   {
+    "midi": 53,
+    "conf": 2.62
+   },
+   {
+    "midi": 63,
+    "conf": 4.76
+   },
+   {
+    "midi": 63,
+    "conf": 5.36
+   },
+   {
+    "midi": 63,
+    "conf": 3.14
+   },
+   {
+    "midi": 63,
+    "conf": 4.21
+   },
+   {
+    "midi": 63,
+    "conf": 4.92
+   },
+   {
+    "midi": 53,
+    "conf": 6.16
+   },
+   {
+    "midi": 53,
+    "conf": 5.66
+   },
+   {
+    "midi": 63,
+    "conf": 6.51
+   },
+   {
+    "midi": 63,
+    "conf": 6.59
+   },
+   {
+    "midi": 53,
+    "conf": 4.37
+   },
+   {
+    "midi": 53,
+    "conf": 3.58
+   }
+  ]
+ },
+ "bass": {
+  "notes": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   51,
+   null,
+   null,
+   null,
+   53,
+   null,
+   null,
+   null,
+   null,
+   51,
+   null,
+   null,
+   53,
+   53,
+   null,
+   52,
+   51,
+   51,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   51,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   29,
+   29,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   51,
+   51,
+   null,
+   null,
+   null,
+   null,
+   51,
+   51,
+   51,
+   51,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   51,
+   29,
+   null,
+   null,
+   null,
+   null,
+   48,
+   41,
+   null,
+   null,
+   null,
+   null,
+   51,
+   53,
+   null,
+   51,
+   51,
+   53,
+   null,
+   null,
+   null,
+   null,
+   60,
+   48,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   44,
+   null,
+   null,
+   null,
+   null,
+   46,
+   46,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   null,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   39,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   29,
+   41,
+   41,
+   41,
+   41,
+   41,
+   29,
+   29,
+   29,
+   41,
+   41,
+   41,
+   41,
+   41,
+   40,
+   41,
+   29,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   40,
+   29,
+   41,
+   41
+  ],
+  "voicedRate": 0.39453125,
+  "midiHist": {
+   "29": 9,
+   "39": 30,
+   "40": 2,
+   "41": 33,
+   "44": 1,
+   "46": 2,
+   "48": 2,
+   "51": 15,
+   "52": 1,
+   "53": 5,
+   "60": 1
+  },
+  "octaveHist": {
+   "1": 9,
+   "2": 68,
+   "3": 23,
+   "4": 1
+  }
+ },
+ "drums": {
+  "bd": [
+   "~",
+   "~",
+   "~",
+   "~",
+   "~",
+   "bd",
+   "~",
+   "~",
+   "~",
+   "~",
+   "~",
+   "~",
+   "~",
+   "~",
+   "~",
+   "~"
+  ],
+  "sd": [
+   "sd",
+   "sd",
+   "sd",
+   "~",
+   "sd",
+   "~",
+   "~",
+   "~",
+   "sd",
+   "~",
+   "~",
+   "sd",
+   "sd",
+   "~",
+   "sd",
+   "~"
+  ],
+  "hh": [
+   "hh",
+   "hh",
+   "hh",
+   "~",
+   "hh",
+   "~",
+   "hh",
+   "~",
+   "hh",
+   "~",
+   "hh",
+   "hh",
+   "hh",
+   "~",
+   "hh",
+   "~"
+  ]
+ },
+ "note": "정답 채보 없음 — 검출률/분포만 기록. 정확도 % 주장 금지."
+}

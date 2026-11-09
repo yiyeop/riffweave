@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>player</title></head>
+<body>
+<!-- 격리 재생기: 부모가 sandbox="allow-scripts"(opaque origin)로 로드. 쿠키/DOM/저장소에 접근 불가.
+     받은 코드는 여기서 다시 허용문법 검증 후 재생한다. -->
+<script type="module">
+import { validateStrudelCode } from '/shared/safe-code.js';
+const post = (m) => parent.postMessage(m, '*');
+const STRUDEL = 'https://cdn.jsdelivr.net/npm/@strudel/web@1.3.0/+esm';
+let ready = null;
+let gen = 0; // 재생/정지 요청 번호: 로딩 중 정지를 눌렀을 때 뒤늦게 재생이 시작되는 경합 방지
+let samplesOk = true;
+let repl = null;     // initStrudel 이 돌려주는 repl: repl.scheduler.now() = 현재 cycle 위치
+let posTimer = null; // 숨겨진 iframe 은 requestAnimationFrame 이 멈추므로 타이머 사용
+
+const stopPos = () => { clearInterval(posTimer); posTimer = null; };
+function startPos() { // 코드 하이라이트용: 약 33fps 로 현재 cycle 을 부모에 알린다
+  stopPos();
+  posTimer = setInterval(() => { try { post({ type: 'pos', cycle: repl.scheduler.now() }); } catch { /* 아직 준비 안 됨 */ } }, 30);
+}
+async function boot() {
+  const m = await import(STRUDEL);
+  // 주의: 이 버전의 initStrudel 은 `prebake` 옵션만 지원한다(`prepare` 는 무시됨 -> 드럼 샘플 미로드 버그였음).
+  repl = await m.initStrudel({
+    prebake: async () => {
+      try { await samples('github:tidalcycles/dirt-samples'); } catch (e) { samplesOk = false; }
+    },
+  });
+}
+const ctx = () => (typeof getAudioContext === 'function' ? getAudioContext() : null);
+
+addEventListener('message', async (e) => {
+  if (e.source !== parent) return;
+  const m = e.data || {};
+  const my = ++gen;
+  try {
+    if (m.type === 'play') {
+      const v = validateStrudelCode(String(m.code), { muted: Array.isArray(m.muted) ? m.muted.map(String).slice(0, 12) : [] });
+      if (!v.ok) return post({ type: 'status', state: 'error', msg: v.errors.join(' / ') });
+      if (!v.audible) { stopPos(); if (ready) { await ready; hush(); } return post({ type: 'status', state: 'error', msg: '모든 트랙이 음소거되어 있습니다.' }); }
+      post({ type: 'status', state: 'loading' });
+      ready ??= boot().catch((err) => { ready = null; throw err; });
+      await ready;
+      if (my !== gen) return; // 그 사이 정지/새 재생 요청이 왔다
+      await ctx()?.resume();
+      await evaluate(v.playCode);
+      if (my !== gen) { hush(); return; }
+      startPos();
+      post({ type: 'status', state: 'playing', msg: samplesOk ? '' : '드럼 샘플을 불러오지 못해 드럼 소리가 나지 않을 수 있습니다(네트워크 확인).' });
+    } else if (m.type === 'stop') {
+      stopPos();
+      if (ready) {
+        try { await Promise.race([ready, new Promise((r) => setTimeout(r, 300))]); hush(); await ctx()?.suspend(); } catch { /* 부모가 iframe 을 교체해 강제 종료 */ }
+      }
+      post({ type: 'status', state: 'stopped' });
+    }
+  } catch (err) { post({ type: 'status', state: 'error', msg: String(err?.message || err) }); }
+});
+post({ type: 'status', state: 'idle' });
+</script>
+</body></html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riffweave</title>
+<style>
+  :root { --bg:#fff; --fg:#1a1a1a; --mut:#666; --line:#ddd; --err:#c62828; --ok:#2e7d32; --acc:#4a3fd6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16161a; --fg:#eee; --mut:#999; --line:#333; --err:#ef7b7b; --ok:#7bd88f; --acc:#9a92ff; } }
+  body { background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,sans-serif; max-width:760px; margin:0 auto; padding:24px 16px; }
+  input,textarea,button { font:inherit; color:inherit; background:transparent; border:1px solid var(--line); border-radius:6px; padding:8px; }
+  button { cursor:pointer; background:var(--acc); color:#fff; border:0; } button:disabled { opacity:.4; cursor:not-allowed; }
+  button.sec { background:transparent; color:var(--fg); border:1px solid var(--line); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:10px 0; }
+  .row input[type=text] { flex:1; min-width:200px; } input[type=number] { width:100px; }
+  .err { color:var(--err); } .ok { color:var(--ok); } .mut { color:var(--mut); font-size:13px; }
+  .editor { position:relative; }
+  .editor pre, .editor textarea { margin:0; padding:8px; border:1px solid var(--line); border-radius:6px; box-sizing:border-box; width:100%;
+    font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; tab-size:2; white-space:pre; letter-spacing:0; }
+  .editor textarea { position:relative; min-height:260px; display:block; background:transparent; color:transparent; caret-color:var(--fg); resize:vertical; overflow:auto; }
+  .editor textarea::selection { background:rgba(110,100,255,.35); color:transparent; }
+  .editor pre { position:absolute; inset:0; overflow:hidden; pointer-events:none; color:var(--fg); }
+  .editor pre .cm { color:var(--mut); }
+  .editor pre .on { background:rgba(110,100,255,.45); border-radius:3px; box-shadow:0 0 0 1px rgba(110,100,255,.7); }
+  #preview { width:100%; aspect-ratio:16/9; border:0; background:#000; border-radius:6px; }
+  #audio { width:100%; } section { margin:20px 0; } h2 { font-size:16px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  .spin { display:inline-block; width:14px; height:14px; margin-right:6px; vertical-align:-2px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:spin .7s linear infinite; }
+  .spin[hidden] { display:none; }
+  .skel { border-radius:6px; background:linear-gradient(90deg,var(--line) 25%,transparent 50%,var(--line) 75%); background-size:200% 100%; animation:shimmer 1.4s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .spin, .skel { animation-duration:3s; } }
+  .stepline { margin:8px 0; min-height:1.5em; font-weight:600; }
+  .stepline.error { color:var(--err); }
+  .steps { list-style:none; margin:8px 0; padding:0; }
+  .steps li { display:flex; gap:8px; align-items:baseline; padding:3px 0; color:var(--mut); }
+  .steps li .ic { width:18px; text-align:center; flex:none; }
+  .steps li.active { color:var(--fg); font-weight:600; }
+  .steps li.done { color:var(--fg); } .steps li.done .ic { color:var(--ok); }
+  .steps li.error .ic, .steps li.error { color:var(--err); }
+  .steps li .ms { margin-left:auto; font-size:12px; color:var(--mut); font-weight:400; font-variant-numeric:tabular-nums; }
+  .modes { display:flex; flex-direction:column; gap:4px; margin:6px 0; }
+  .trk { display:flex; gap:10px; align-items:center; padding:4px 0; flex-wrap:wrap; }
+  .trk .nm { min-width:92px; font-weight:600; }
+  .box { border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  ul.lim { margin:6px 0; padding-left:18px; }
+</style>
+</head>
+<body>
+<h1>Riffweave</h1>
+<p class="mut">오디오의 선택 구간(무료 플랜 최대 <b id="max">–</b>초)을 Strudel 코드로 요약 변환 · 재생 · 수정합니다. 하루 신규 변환 <b id="dailyLimit">–</b>회 무료. <b>원곡 재현이 아닌 단순 스케치</b>입니다.</p>
+<div id="status" class="mut"></div>
+<div id="devNote" class="mut"></div>
+
+<section class="box">
+  <h2>1. 음원 선택</h2>
+  <div class="row"><input type="text" id="url" placeholder="YouTube URL (로컬 헬퍼가 yt-dlp 로 선택 구간만 분석)"><button id="load"><span class="spin" hidden></span>URL 불러오기</button><button id="sampleUrl" class="sec">ETA 링크(원곡 참조용)</button></div>
+  <div class="row"><input type="file" id="file" accept="audio/*,video/*"><button id="demo" class="sec">직접 만든 데모 오디오로 시험</button></div>
+  <div id="srcErr" class="err"></div>
+</section>
+
+<section class="box">
+  <h2>분석 모드</h2>
+  <div class="modes" role="radiogroup" aria-label="분석 모드">
+    <label><input type="radio" name="mode" value="fast" checked> 빠른 <span class="mut">(기본 · 기존 분석)</span></label>
+    <label><input type="radio" name="mode" value="sensitive"> 민감 DSP <span class="mut">(실험 · 낮은/짧은 음 개선, 오검출 늘 수 있음)</span></label>
+    <label><input type="radio" name="mode" value="quality" id="modeQuality"> 고품질 <span class="mut">(Demucs 음원 분리 + 파트별 멜로디 · 오래 걸림)</span></label>
+  </div>
+  <div id="modeNote" class="mut"></div>
+</section>
+
+<section id="seg" class="box" hidden>
+  <h2>2. 구간 선택</h2>
+  <div id="title" class="mut"></div>
+  <div id="titleSkel" hidden role="status" aria-label="영상 정보를 불러오는 중"><div class="skel" style="height:14px;width:70%;margin:6px 0"></div><div class="skel" style="height:12px;width:35%"></div></div>
+  <iframe id="preview" hidden referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; autoplay" title="YouTube 참조 미리보기"></iframe>
+  <audio id="audio" controls hidden></audio>
+  <div class="row">
+    시작 <input type="number" id="start" min="0" step="0.1"> 초
+    종료 <input type="number" id="end" min="0" step="0.1"> 초
+    <span id="len" class="mut"></span>
+  </div>
+  <div id="segErr" class="err"></div>
+  <div id="clampNote" class="mut"></div>
+  <div class="row"><button id="convert" disabled><span class="spin" hidden></span>Strudel로 변환</button><span id="quota" class="mut"></span></div>
+  <div id="convErr" class="err"></div>
+</section>
+
+<section id="pub" class="box" hidden>
+  <h2>이 음원의 기존 공개 결과</h2>
+  <p class="mut">새로 변환하기 전에 먼저 둘러보세요.</p>
+  <div id="pubList"></div>
+</section>
+
+<section id="resultSkel" class="box" hidden role="status" aria-live="polite" aria-label="분석 진행 상황">
+  <h2><span class="spin"></span>분석 중… <span id="progTotal" class="mut"></span></h2>
+  <div id="stepLine" class="stepline">준비 중…</div>
+  <div class="skel" style="height:120px;width:100%;margin-top:8px"></div>
+</section>
+
+<section id="result" class="box" hidden>
+  <h2>3. 결과 (수정 가능)</h2>
+  <div id="resultMeta" class="mut"></div>
+  <div class="editor">
+    <pre id="hl" aria-hidden="true"></pre>
+    <textarea id="code" spellcheck="false" wrap="off" aria-label="Strudel 코드"></textarea>
+  </div>
+  <div id="codeErr" class="err"></div>
+  <div class="row">
+    <button id="play" disabled>▶ 재생</button><button id="stop" class="sec">■ 정지</button>
+    <button id="lint" class="sec">정렬</button><button id="save" class="sec" disabled>새 버전으로 저장</button>
+    <label><input type="checkbox" id="share"> 커뮤니티에 공개 (선택)</label>
+  </div>
+  <div class="row">
+    <button id="origPlay" class="sec">▶ 변환된 오디오 듣기</button><button id="origStop" class="sec">■ 정지</button>
+    <span id="origNote" class="mut"></span>
+  </div>
+  <div class="mut">변환된 오디오 = <b>분석기(dsp-lite)에 실제로 들어간 입력 PCM</b>입니다(선택 구간 트림 + 모노 22.05kHz). Strudel 코드로 <b>다시 합성한 소리가 아닙니다</b> — 코드로 만든 소리는 ▶ 재생으로 들어보세요. 유튜브 원음 → <b>분석 입력 오디오</b> → 코드 순서의 가운데 단계입니다.</div>
+  <audio id="analyzedAudio" controls style="width:100%;margin-top:6px"></audio>
+  <div id="provLine" class="mut"></div>
+  <div id="trackBox" class="box" hidden>
+    <b>트랙별 듣기 / 코드 음소거</b>
+    <div class="mut">▶ 는 분리된 stem(실제 오디오)을 듣고, 음소거는 아래 생성 코드의 해당 파트를 끄고 재생합니다. 같은 파트를 번갈아 들어 보며 코드가 stem과 대응하는지 확인하세요. 분리는 완벽하지 않아 보컬↔반주 누출이 있을 수 있습니다.</div>
+    <div id="tracks"></div>
+  </div>
+  <div id="loopBox" class="box" hidden>
+    <b>루프로 쓸 부분 고르기</b>
+    <div class="mut">변환된 구간에서 반복할 마디만 골라 코드를 다시 만듭니다 (한도 차감 없음, 새 버전으로 저장).</div>
+    <div class="row">
+      시작 마디 <input type="number" id="loopFrom" min="1" step="1" value="1" style="width:70px">
+      길이 <select id="loopLen"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option></select> 마디
+      <span id="loopTime" class="mut"></span>
+    </div>
+    <div class="row"><button id="loopMake">이 부분으로 루프 만들기</button><button id="loopHear" class="sec">▶ 변환된 오디오 듣기 (이 마디)</button></div>
+    <div id="loopErr" class="err"></div>
+  </div>
+  <div id="playState" class="mut"></div>
+  <div id="limits" class="mut"></div>
+  <div id="versions" class="mut"></div>
+  <iframe id="player" sandbox="allow-scripts" allow="autoplay" src="/player.html" style="display:none" title="격리 재생기"></iframe>
+</section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+ "input": "eta_0_30_analysis_pcm.wav (분석 입력 PCM; quality 는 별도로 원본 44.1k 스테레오를 Demucs 에 투입)",
+ "note": "정답 채보 없음 — 검출률/옥타브 분포만. 정확도 향상 주장 금지.",
+ "rows": [
+  {
+   "mode": "fast",
+   "bpm": 135,
+   "lead": "49%",
+   "leadOct": {
+    "3": 27,
+    "4": 99
+   },
+   "bass": "39%",
+   "bassOct": {
+    "1": 9,
+    "2": 68,
+    "3": 23,
+    "4": 1
+   }
+  },
+  {
+   "mode": "sensitive",
+   "bpm": 135,
+   "lead": "75%",
+   "leadOct": {
+    "2": 82,
+    "4": 109
+   },
+   "bass": "39%",
+   "bassOct": {
+    "1": 9,
+    "2": 68,
+    "3": 23,
+    "4": 1
+   }
+  },
+  {
+   "mode": "quality(stem+BP)",
+   "bpm": 135.1,
+   "lead": "66% (보컬 stem)",
+   "leadOct": {
+    "4": 168
+   },
+   "lead2": "88% (other stem)",
+   "lead2Oct": {
+    "2": 30,
+    "3": 24,
+    "4": 171
+   },
+   "bass": "28% (bass stem)",
+   "bassOct": {
+    "2": 72
+   },
+   "provenance": "d9fa14133cfc"
+  }
+ ]
+}

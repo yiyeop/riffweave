@@ -1,0 +1,34 @@
+# Local dependencies, models, runtime data and credentials
+.tools/
+data/
+node_modules/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+*.tmp
+
+# Audio is generated locally or provided by the developer; never upload source media
+*.wav
+*.flac
+*.webm
+*.m4a
+*.mp3
+*.mp4
+*.ogg
+*.aac
+*.pcm
+*.f32
+experiments/stems/
+
+# Downloaded model weights
+*.onnx
+*.safetensors
+*.pt
+*.pth
+*.ckpt

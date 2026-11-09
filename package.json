@@ -1,0 +1,16 @@
+{
+  "name": "riffweave",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "start": "node src/server/server.js",
+    "dev": "RIFFWEAVE_MAX_SECONDS=60 RIFFWEAVE_RESET_ON_START=1 node src/server/server.js",
+    "test": "node --test test/*.test.js",
+    "dev:keep": "RIFFWEAVE_MAX_SECONDS=60 node src/server/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
